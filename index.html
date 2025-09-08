@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Store</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+  <header>
+    <h1>⌚ Titan Watches </h1>
+  </header>
+
+  <nav>
+    <a onclick="filterProducts('all')">All</a>
+    <a onclick="filterProducts('mens')">Men's</a>
+    <a onclick="filterProducts('womens')">Women's</a>
+    <a onclick="filterProducts('couples')">Couples</a>
+    <a onclick="filterProducts('smart')">Smart</a>
+    <a href="#cart">Cart</a>
+  </nav>
+
+  <section id="all">
+    <h2>All Products</h2>
+
+    <div class="products">
+      <!-- Men's -->
+      <div class="product" data-category="mens">
+        <img src="titanmens1.jpeg" alt="Men Watch 1">
+        <h3>Men's Black Classic Watch</h3>
+        <p>₹3500</p>
+        <button class="add-btn" onclick="addToCart('Men\'s Black Classic Watch', 3500)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="mens">
+        <img src="titanmens2.jpeg" alt="Men Watch 2">
+        <h3>Men's Modern Watch</h3>
+        <p>₹4000</p>
+        <button class="add-btn" onclick="addToCart('Men\'s Modern Watch', 2000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="mens">
+        <img src="titanmens3.jpeg" alt="Men Watch 3">
+        <h3>Men's Classic Watch</h3>
+        <p>₹1500</p>
+        <button class="add-btn" onclick="addToCart('Men\'s Classic Watch', 1500)">Add to Cart</button>
+      </div>
+
+      <!-- Women's -->
+      <div class="product" data-category="womens">
+        <img src="titanwomen1.jpeg" alt="Women Watch 1">
+        <h3>Women's Elegant Watch</h3>
+        <p>₹1700</p>
+        <button class="add-btn" onclick="addToCart('Women\'s Elegant Watch', 1700)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="womens">
+        <img src="titanwomen2.jpeg" alt="Women Watch 2">
+        <h3>Women's Modern Watch</h3>
+        <p>₹2200</p>
+        <button class="add-btn" onclick="addToCart('Women\'s Modern Watch', 2200)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="womens">
+        <img src="titanwomen3.jpeg" alt="Women Watch 1">
+        <h3>Women's Golden Elegant Watch</h3>
+        <p>₹1700</p>
+        <button class="add-btn" onclick="addToCart('Women\'s Golden Elegant Watch', 1700)">Add to Cart</button>
+      </div>
+
+      <!-- Couples -->
+      <div class="product" data-category="couples">
+        <img src="couplewatch1.jpeg" alt="Couple Watch 1">
+        <h3>Couple's Matching Set 1</h3>
+        <p>₹5500</p>
+        <button class="add-btn" onclick="addToCart('Couple\'s Matching Set 1', 5500)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="couples">
+        <img src="couplewatch2.jpeg" alt="Couple Watch 2">
+        <h3>Couple's Matching Set 2</h3>
+        <p>₹6500</p>
+        <button class="add-btn" onclick="addToCart('Couple\'s Matching Set 2', 6500)">Add to Cart</button>
+      </div>
+
+      <!-- Smart -->
+      <div class="product" data-category="smart">
+        <img src="titansmart1.jpeg" alt="Smart Watch 1">
+        <h3>Smart Fitness Watch</h3>
+        <p>₹4000</p>
+        <button class="add-btn" onclick="addToCart('Smart Fitness Watch', 4000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="smart">
+        <img src="titansmart3.jpeg" alt="Smart Watch 1">
+        <h3>Smart Modern Watch</h3>
+        <p>₹14000</p>
+        <button class="add-btn" onclick="addToCart('Smart Modern Fitness Watch', 14000)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cart">
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItem"></div>
+    <div class="cart-summary">Total: ₹<span id="total">0</span></div>
+    <button class="view-cart-btn" onclick="placeOrder()">Place Order</button>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>
